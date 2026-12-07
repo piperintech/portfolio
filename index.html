@@ -74,12 +74,12 @@ h2{font-weight:500;font-size:clamp(38px,5vw,60px);letter-spacing:-.05em;line-hei
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
 .card{position:relative;border-radius:24px;overflow:hidden;background:var(--soft);display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .card .im{aspect-ratio:3/2;overflow:hidden}
-.card .im{position:relative}.card .im img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .7s ease;filter:blur(7px) saturate(.7) brightness(1.08)}.card .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.55),rgba(244,244,245,.35) 60%,rgba(255,255,255,.5));transition:opacity .7s ease;pointer-events:none}.card:hover .im img,.card:focus-visible .im img{filter:none}.card:hover .im::after,.card:focus-visible .im::after{opacity:0}
+.card .im{position:relative}.card .im img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .7s ease;filter:blur(1.5px) saturate(.95)}.card .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),rgba(244,244,245,.08) 60%,rgba(255,255,255,.14));transition:opacity .7s ease;pointer-events:none}.card:hover .im img,.card:focus-visible .im img{filter:none}.card:hover .im::after,.card:focus-visible .im::after{opacity:0}
 .card:hover .im img{transform:scale(1.04)}
 .card .meta{padding:16px 18px 18px}
 .card .row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut);font-weight:500}
-.card h3{font-weight:500;font-size:22px;letter-spacing:-.03em;margin-top:6px;line-height:1.15}
-.card p{font-size:14px;color:var(--mut);margin-top:4px;line-height:1.45}
+.card h3{font-weight:700;font-size:19px;letter-spacing:-.01em;margin-top:6px;line-height:1.15;color:var(--ink)}
+.card p{font-size:14px;color:#3f3f46;margin-top:4px;line-height:1.45}
 .card .go{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);transform:scale(.8);opacity:0;transition:.3s}
 .card:hover .go{transform:none;opacity:1}
 .card.hide{display:none}
@@ -241,7 +241,7 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
 
  <section id="work" class="rv">
   <span class="eye">Latest projects</span>
-  <div class="sh"><h2>Projects</h2><span class="q">could yap about these on &amp; on</span></div>
+  <div class="sh"><h2>Projects</h2></div>
   <div class="filters" role="group" aria-label="Filter projects">
    <button class="f on" data-f="all">All</button><button class="f" data-f="ai">AI &amp; Automation</button><button class="f" data-f="ops">Product &amp; Ops</button><button class="f" data-f="brand">Brand</button><button class="f" data-f="web">Websites</button>
   </div>
@@ -315,12 +315,12 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
 <script>
 const S='./';
 const P=[
- {s:'fnol/',c:'fnol',t:'SNAP · Everything behind a simple form',d:'A bilingual claim form, a voice agent I recommended not launching, and 20 minutes of typing down to zero.',y:'2025—26',f:'ai ops web',k:'AI & Automation'},
- {s:'snap-rebrand/',c:'snap-rebrand',t:'SNAP · Insurance that finally has a face',d:'A stock-photo website became a roadrunner, a color and a site clients actually use.',y:'2025—26',f:'brand web',k:'Brand & Web'},
- {s:'lcslm/',c:'lcslm',t:'LCSLM · A game to change conversations',d:'A question card game that owned a color: 11M+ views on under $1k.',y:'2022—now',f:'brand',k:'Brand'},
- {s:'solaria/',c:'solaria',t:'SOLARIA · From a garage to number one',d:'Three people, a whiteboard and a solar company that decided to act like #1.',y:'2023—25',f:'brand ops',k:'Product marketing'},
- {s:'ailive/',c:'ailive',t:'aiLive · From one podcast to an industry revolution',d:'Something never seen before in Bolivia: a top-tier podcast that went to #1.',y:'2023',f:'brand ops',k:'Product growth'},
- {s:'sir-pieper/',c:'sir-pieper',t:'Sir Pieper · The family table',d:'A hospitality family, Bolivia\'s first craft brewery, and the cousin who never wanted a restaurant.',y:'2022—23',f:'brand',k:'Marketing'},];
+ {s:'fnol/',c:'fnol',t:'SNAP — INSURTECH',d:'A bilingual claim form, a voice agent I recommended not launching, and 20 minutes of typing down to zero.',y:'2025—26',f:'ai ops web',k:'AI & Automation'},
+ {s:'snap-rebrand/',c:'snap-rebrand',t:'SNAP — REBRANDING &amp; EXPOSURE',d:'A stock-photo website became a roadrunner, a color and a site clients actually use.',y:'2025—26',f:'brand web',k:'Brand & Web'},
+ {s:'lcslm/',c:'lcslm',t:'LCSLM — BRAND &amp; VIRAL GROWTH',d:'A question card game that owned a color: 11M+ views on under $1k.',y:'2022—now',f:'brand',k:'Brand'},
+ {s:'solaria/',c:'solaria',t:'SOLARIA — CLEANTECH GROWTH',d:'Three people, a whiteboard and a solar company that decided to act like #1.',y:'2023—25',f:'brand ops',k:'Product marketing'},
+ {s:'ailive/',c:'ailive',t:'aiLive — MEDIA &amp; PODCAST GROWTH',d:'Something never seen before in Bolivia: a top-tier podcast that went to #1.',y:'2023',f:'brand ops',k:'Product growth'},
+ {s:'sir-pieper/',c:'sir-pieper',t:'SIR PIEPER — HOSPITALITY BRANDS',d:'A hospitality family, Bolivia\'s first craft brewery, and the cousin who never wanted a restaurant.',y:'2022—23',f:'brand',k:'Marketing'},];
 const grid=document.getElementById('grid');
 grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im"><img loading="lazy" src="img/covers/${p.c}.jpg" alt="${p.t}"></div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p></div></a>`).join('');
 function filt(f){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===f));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.f.split(' ').includes(f)))}
