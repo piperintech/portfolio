@@ -2,7 +2,7 @@
 
 Builder & artist. Bilingual AI, internal systems, and brands from zero.
 
-**Live:** https://piperintech.github.io/piperintech-portfolio/
+**Live:** https://piperintech.github.io/portfolio/
 
 | Page | Path |
 |---|---|
