@@ -331,6 +331,7 @@ const P=[
  {s:'lcslm/',c:'lcslm',t:'LCSLM — GROWTH STRATEGY',d:'A question card game that owned a color: 11M+ views on under $1k.',y:'2022—now',f:'brand',k:'Brand'},
  {s:'solaria/',c:'solaria',t:'SOLARIA — CLEANTECH GROWTH',d:'Three people, a whiteboard and a solar company that decided to act like #1.',y:'2023—25',f:'brand ops',k:'Product marketing'},
  {s:'ailive/',c:'ailive',t:'aiLive — MEDIA &amp; PODCAST GROWTH',d:'Something never seen before in Bolivia: a top-tier podcast that went to #1.',y:'2023',f:'brand ops',k:'Product growth'},
+ {s:'enviospet/',c:'enviospet',t:'ENVÍOSPET — PRODUCT MARKETING',d:'From marketing intern to running product marketing: a lovemark rebrand, an app rebuilt from 4 to 13 sections, and 40% less churn.',y:'2019—21',f:'brand web',k:'Product marketing'},
  {s:'sir-pieper/',c:'sir-pieper',t:'SIR PIEPER — HOSPITALITY BRANDS',d:'A hospitality family, Bolivia\'s first craft brewery, and the cousin who never wanted a restaurant.',y:'2022—23',f:'brand',k:'Marketing'},];
 const grid=document.getElementById('grid');
 grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im"><img loading="lazy" src="img/covers/${p.c}.jpg" alt="${p.t}"></div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p></div></a>`).join('');
