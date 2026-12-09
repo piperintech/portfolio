@@ -58,9 +58,10 @@ h1 .mz{font-size:1.35em;letter-spacing:0;position:relative;top:.06em}
 h1 .key{display:inline-grid;place-items:center;width:.85em;height:.85em;border-radius:.2em;background:var(--ink);color:#fff;vertical-align:-.05em;box-shadow:0 .08em 0 #3f3f46;font-size:.9em}
 h1 .key svg{width:.42em;height:.42em}
 .strip{margin:34px -48px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.strip .rail{display:flex;gap:12px;width:max-content;animation:rail 45s linear infinite}
+.strip .rail{display:flex;gap:12px;width:max-content;animation:rail 90s linear infinite}
 .strip:hover .rail{animation-play-state:paused}
 .strip img{width:170px;height:170px;object-fit:cover;border-radius:22px;background:var(--soft);transition:.3s}
+.strip img.w{width:250px;object-position:top left;box-shadow:0 0 0 1px var(--line)}
 .strip img:hover{transform:scale(1.05) rotate(-2deg)}
 @keyframes rail{to{transform:translateX(-50%)}}
 .note{max-width:760px;margin:30px auto 0;text-align:left;font-family:"Mazzy TM",cursive;font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:var(--l1)}
@@ -144,7 +145,7 @@ footer .mz{font-size:26px;color:var(--ink)}
  .mtop nav{display:flex;gap:4px}.mtop nav a{font-size:12px;font-weight:500;padding:8px 10px;border-radius:12px;background:#18181b}
  .top{margin-top:12px}}
 @media (max-width:720px){.grid,.svc,.notes,.phil .cols,.xr{grid-template-columns:1fr}.band{grid-template-columns:1fr 1fr}.card.wide .im{aspect-ratio:3/2}
- .filters{display:flex;flex-wrap:wrap}.strip{margin:28px -24px 0}.strip img{width:120px;height:120px}
+ .filters{display:flex;flex-wrap:wrap}.strip{margin:28px -24px 0}.strip img{width:120px;height:120px}.strip img.w{width:170px}
  .mtop nav a:nth-child(n+3){display:none}.pills{flex-wrap:wrap;border-radius:22px}#copy{font-size:12px;padding:8px 10px}.pills>.pill:last-child{font-size:12px}.based{display:none}section{padding:24px 20px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 .hatsbar{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:var(--soft);border-radius:24px;padding:10px 12px 10px 18px}
@@ -353,7 +354,7 @@ document.getElementById('tools').innerHTML=TL.map(t=>`<div class="tl"><img loadi
 const NT=[['not-all-classrooms-have-four-walls','d','no four walls','Not all classrooms have four walls','Field notes'],['santa-cruz-my-golden-stone','w','Santa Cruz','Santa Cruz, my golden stone','Home'],['a-front-desk-at-8000-feet','g','8,000 feet','A front desk at 8,000 feet','Hospitality'],['viveza-criolla','d','Viveza criolla','Viveza criolla: build for the people who\'ll outsmart you','Culture'],['learning-to-listen-in-german','w','Hamburg','Learning to listen in German','Language'],['paris-i-owe-you-a-second-chance','d','Paris, again','Paris, I owe you a second chance','Building']];
 document.getElementById('notes').innerHTML=NT.map((n,i)=>`<a class="nt" href="https://manuelagonzalezp.framer.website/blog/${n[0]}" target="_blank" rel="noopener"><div class="cv ${n[1]}"><span>${n[4]}</span><span class="mz">${n[2]}</span><span class="n">0${i+1}</span></div><div class="tx"><h4>${n[3]}</h4><p>${n[4]}</p></div></a>`).join('');
 const IM=['OEKqB9DfE7iOMERFJtH3UNktU.jpg','T2KGgDBbZK30Kxh1icSBJ9KdU.jpg','IjTB7smzI0w2iK0wEByZHl7NjI.png','Vi2eFhZTtaTJTMlbCFEfFC2kjDw.jpg','P6Y47ff6dIQFtQ79X3bGhzogH0.jpg','aeTxzSGKsgPvGUorInRmk85TMI.png','bEHkI2HK5gp9BTy6P8LvAfQRUs.png','CP7ZqTzVTdPF0cgWsAJM8hhdpU.jpg','g2VPc4szK8pqu9zi11f8WXZ4JZA.png'];
-const rail=document.getElementById('rail');const h=IM.map(u=>`<img src="https://framerusercontent.com/images/${u}?scale-down-to=512" alt="">`).join('');rail.innerHTML=h+h;
+const rail=document.getElementById('rail');const LOC=['img/fnol-workflow.png','img/staff-scorecard.jpg','img/sharepoint-hub.png','img/territory-map.png','img/21405cbd.jpg','img/5c7d141c.jpg','img/65b74a4c.jpg','img/snap-dropbox.png','img/5668f302.jpg','img/solaria/04.jpg','img/sir-pieper/00.jpg','img/photo-guide.png','img/solaria/08.jpg'];const h=[...LOC,...IM].map(u=>`<img ${u.startsWith('img/')?'class="w" ':''}src="${u.startsWith('img/')?u:'https://framerusercontent.com/images/'+u+'?scale-down-to=512'}" alt="" loading="lazy">`).join('');rail.innerHTML=h+h;
 const toast=document.getElementById('toast');function cp(){navigator.clipboard&&navigator.clipboard.writeText('manuelagonzalezp@hotmail.com').catch(()=>{});toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1600)}
 ['copy','copy2','copy3'].forEach(id=>document.getElementById(id).onclick=cp);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
