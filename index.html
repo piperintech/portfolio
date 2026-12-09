@@ -233,6 +233,7 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
 .tline li.x{padding:12px 0;border-bottom:1px dashed var(--line)}.tline li.x .dot{width:12px;height:12px;left:-29px;top:18px}
 .tline li.x b{font-size:15px;font-weight:500}.tline li.x p{font-size:14px}
 @media (max-width:720px){.tline li{grid-template-columns:1fr;gap:6px}.tline li.m b{font-size:20px}}
+.card .nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:14px}.card .nums div{padding:12px 10px 2px 0}.card .nums div+div{padding-left:12px;border-left:1px solid var(--line)}.card .nums b{display:block;font-weight:500;font-size:clamp(18px,2vw,24px);letter-spacing:-.03em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}.card .nums small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="hw" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter></defs></svg><div class="layout">
@@ -326,15 +327,15 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
 <script>
 const S='./';
 const P=[
- {s:'fnol/',c:'fnol',t:'SNAP — AI PRODUCT MANAGEMENT',d:'A bilingual claim form, a voice agent I recommended not launching, and 20 minutes of typing down to zero.',y:'2025—26',f:'ai ops web',k:'AI & Automation'},
- {s:'snap-rebrand/',c:'snap-rebrand',t:'SNAP — REBRANDING &amp; EXPOSURE',d:'A stock-photo website became a roadrunner, a color and a site clients actually use.',y:'2025—26',f:'brand web',k:'Brand & Web'},
- {s:'lcslm/',c:'lcslm',t:'LCSLM — GROWTH STRATEGY',d:'A question card game that owned a color: 11M+ views on under $1k.',y:'2022—now',f:'brand',k:'Brand'},
- {s:'solaria/',c:'solaria',t:'SOLARIA — CLEANTECH GROWTH',d:'Three people, a whiteboard and a solar company that decided to act like #1.',y:'2023—25',f:'brand ops',k:'Product marketing'},
- {s:'ailive/',c:'ailive',t:'aiLive — MEDIA &amp; PODCAST GROWTH',d:'Something never seen before in Bolivia: a top-tier podcast that went to #1.',y:'2023',f:'brand ops',k:'Product growth'},
- {s:'enviospet/',c:'enviospet',t:'ENVÍOSPET — PRODUCT MARKETING',d:'From marketing intern to running product marketing: a lovemark rebrand, an app rebuilt from 4 to 13 sections, and 40% less churn.',y:'2019—21',f:'brand web',k:'Product marketing'},
- {s:'sir-pieper/',c:'sir-pieper',t:'SIR PIEPER — HOSPITALITY BRANDS',d:'A hospitality family, Bolivia\'s first craft brewery, and the cousin who never wanted a restaurant.',y:'2022—23',f:'brand',k:'Marketing'},];
+ {n:[['20 → 6 min','claim intake'],['14','AI QA scenarios'],['EN · ES','from day one']],s:'fnol/',c:'fnol',t:'SNAP — AI PRODUCT MANAGEMENT',d:'Bilingual AI claims intake and a voice-agent launch call.',y:'2025—26',f:'ai ops web',k:'AI & Automation'},
+ {n:[['14','bilingual pages'],['2','states: TX · NM'],['1','new identity']],s:'snap-rebrand/',c:'snap-rebrand',t:'SNAP — REBRANDING &amp; EXPOSURE',d:'New identity and a bilingual site for an auto insurer.',y:'2025—26',f:'brand web',k:'Brand & Web'},
+ {n:[['11M+','views'],['60k','followers in 3 mo'],['<$1k','ad spend']],s:'lcslm/',c:'lcslm',t:'LCSLM — GROWTH STRATEGY',d:'A card game that owned a color and grew organically.',y:'2022—now',f:'brand',k:'Brand'},
+ {n:[['10 mo','to #1 in market'],['3 → 27','team'],['1,500+','kWp, year one']],s:'solaria/',c:'solaria',t:'SOLARIA — CLEANTECH GROWTH',d:'Brand and go-to-market for a solar company, from zero.',y:'2023—25',f:'brand ops',k:'Product marketing'},
+ {n:[['#1','podcast in Bolivia'],['100k','YouTube subs'],['5','person team']],s:'ailive/',c:'ailive',t:'aiLive — MEDIA &amp; PODCAST GROWTH',d:'Growth for a live-streamed podcast.',y:'2023',f:'brand ops',k:'Product growth'},
+ {n:[['−40%','churn'],['17×','return on ads'],['4 → 13','app sections']],s:'enviospet/',c:'enviospet',t:'ENVÍOSPET — PRODUCT MARKETING',d:'Intern to product marketing lead at a pet e-commerce app.',y:'2019—21',f:'brand web',k:'Product marketing'},
+ {n:[['1st','craft brewery in BO'],['8','distributor deals'],['5 + 2','family brands']],s:'sir-pieper/',c:'sir-pieper',t:'SIR PIEPER — HOSPITALITY BRANDS',d:'Bolivia\'s first craft brewery against a 90% giant.',y:'2022—23',f:'brand',k:'Marketing'},];
 const grid=document.getElementById('grid');
-grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im"><img loading="lazy" src="img/covers/${p.c}.jpg" alt="${p.t}"></div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p></div></a>`).join('');
+grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im"><img loading="lazy" src="img/covers/${p.c}.jpg" alt="${p.t}"></div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p>${p.n?`<div class="nums">${p.n.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`:''}</div></a>`).join('');
 function filt(f){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===f));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.f.split(' ').includes(f)))}
 document.querySelectorAll('.f').forEach(b=>b.onclick=()=>filt(b.dataset.f));
 const ic={ai:'<path d="M4 7h16M4 12h16M4 17h10"/>',ops:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/>',brand:'<path d="M3 7h7l2 2h9v10H3z"/>',web:'<path d="m14 4 6 6-10 10H4v-6z"/>'};
