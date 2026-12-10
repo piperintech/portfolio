@@ -1,0 +1,55 @@
+{
+  "_note": "FICTIONAL DEMO DATA for the Ruta Insurance voice agent demo. Ruta Insurance is not a real company. No real people, policies or vehicles.",
+  "instructions_for_agent": "Find the ONE policy that matches the identifier the caller gave (policy number, VIN, driver license number, or phone). If none match, treat it as not found.",
+  "policies": [
+    {
+      "policy_number": "RTA123456-000",
+      "status": "active",
+      "named_insured": "Daniela Fuentes",
+      "phone": "214-555-0142",
+      "drivers": [
+        { "name": "Daniela Fuentes", "license": "TX10293847" },
+        { "name": "Marco Fuentes", "license": "TX56473829" }
+      ],
+      "vehicles": [
+        { "year": 2019, "make": "Toyota", "model": "Corolla", "vin": "DEMO0VIN0000000A1" }
+      ],
+      "effective": "2026-07-01",
+      "expires": "2027-01-01",
+      "coverage": "Liability, Collision, Comprehensive"
+    },
+    {
+      "policy_number": "RTA654321-001",
+      "status": "active",
+      "named_insured": "James Carter",
+      "phone": "469-555-0188",
+      "drivers": [
+        { "name": "James Carter", "license": "TX99887766" }
+      ],
+      "vehicles": [
+        { "year": 2016, "make": "Ford", "model": "F-150", "vin": "DEMO0VIN0000000B2" },
+        { "year": 2021, "make": "Honda", "model": "Civic", "vin": "DEMO0VIN0000000B3" }
+      ],
+      "effective": "2026-10-15",
+      "expires": "2027-04-15",
+      "coverage": "Liability only"
+    },
+    {
+      "policy_number": "RTA777888-000",
+      "status": "cancelled",
+      "cancellation_reason": "non-payment",
+      "cancelled_on": "2026-11-20",
+      "named_insured": "Lucia Ramirez",
+      "phone": "972-555-0123",
+      "drivers": [
+        { "name": "Lucia Ramirez", "license": "TX11223344" }
+      ],
+      "vehicles": [
+        { "year": 2014, "make": "Nissan", "model": "Altima", "vin": "DEMO0VIN0000000C4" }
+      ],
+      "effective": "2026-05-20",
+      "expires": "2026-11-20",
+      "coverage": "Liability only"
+    }
+  ]
+}

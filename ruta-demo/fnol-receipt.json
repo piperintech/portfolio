@@ -1,0 +1,7 @@
+{
+  "_note": "FICTIONAL DEMO DATA for the Ruta Insurance voice agent demo.",
+  "status": "received",
+  "claim_number": "RC-2026-04817",
+  "message": "First notice of loss received. An adjuster will contact the caller within one business day.",
+  "next_steps_email": "claims@rutainsurance.example"
+}
