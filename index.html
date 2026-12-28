@@ -337,7 +337,7 @@ const P=[
  {n:[['1,200+','travelers a season'],['12','groups a day'],['37','staff']],s:'cuarta/',c:'cuarta',t:'Twelve groups a day. One July. No room for error.',d:'Cuarta Dimensión: event operations, brand and merch for graduation trips to Cancún.',y:'2020—24',f:'ops brand',k:'Event operations',x:1}
 ];
 const grid=document.getElementById('grid');
-grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}${p.x?' hide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im"><img loading="lazy" src="img/covers/${p.c}.jpg?v=3" alt="${p.t}"></div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p>${p.n?`<div class="nums">${p.n.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`:''}</div></a>`).join('');
+grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}${p.x?' hide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im"><img loading="lazy" src="img/covers/${p.c}.jpg?v=4" alt="${p.t}"></div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p>${p.n?`<div class="nums">${p.n.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`:''}</div></a>`).join('');
 document.getElementById('allBtn').onclick=e=>{e.preventDefault();grid.querySelectorAll('.card.hide').forEach(c=>c.classList.remove('hide'));e.target.closest('.more').remove()};
 function filt(f){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===f));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.f.split(' ').includes(f)))}
 
