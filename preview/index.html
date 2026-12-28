@@ -249,6 +249,15 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
 @media (max-width:900px){.dec{grid-template-columns:1fr}}
 .proof{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.proof div{padding:18px 14px 16px}.proof div+div{border-left:1px solid var(--line)}.proof b{display:block;font-weight:500;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.04em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}.proof small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:6px;line-height:1.35}@media(max-width:900px){.proof{grid-template-columns:repeat(3,1fr)}.proof div:nth-child(4){border-left:0}.proof div:nth-child(n+4){border-top:1px solid var(--line)}}@media(max-width:520px){.proof{grid-template-columns:repeat(2,1fr)}.proof div{border-left:0!important;border-top:1px solid var(--line)}}
 .pvbar{position:sticky;top:0;z-index:99;background:#d9f99d;color:#1a2e05;text-align:center;font:500 12px Satoshi,sans-serif;padding:6px}
+.cta2{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;background:#0d0d0f;color:#f4f4f5;box-shadow:none;align-items:end}
+.cta2 h2{color:#fff;font-size:clamp(36px,4.6vw,60px);line-height:1.02;margin-top:18px}.cta2 h2 .mz{color:#fff;font-size:1.1em}
+.c2eye{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#a1a1aa;letter-spacing:.02em}.c2eye .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
+.c2mail{display:inline-block;margin-top:28px;font-size:clamp(17px,1.7vw,22px);color:#fff;text-decoration:none;border-bottom:1px solid #3f3f46;padding-bottom:4px}.c2mail span{color:#a1a1aa}.c2mail:hover{border-color:#fff}
+.c2acts{display:flex;gap:8px;margin-top:18px}.c2b{font:inherit;font-size:13px;color:#e4e4e7;background:transparent;border:1px solid #3f3f46;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none}.c2b:hover{border-color:#fff;color:#fff}
+.c2r small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#71717a;margin-bottom:6px}
+.c2r div{padding:16px 0;border-top:1px solid #27272a}.c2r b{display:block;font-weight:500;font-size:16px;color:#fff}.c2r span{display:block;font-size:14px;color:#a1a1aa;margin-top:4px}
+.c2r p{border-top:1px solid #27272a;padding-top:14px;font-size:13px;color:#71717a}
+@media(max-width:860px){.cta2{grid-template-columns:1fr;gap:32px}}
 </style></head>
 <body><div class="pvbar">Preview of the new home page. Not live.</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="hw" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter></defs></svg><div class="layout">
@@ -294,10 +303,20 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
  </section>
 
  <section class="rv hatsec"><div class="hatsbar"><span class="hl">All the <span class="mz">hats</span> I've worn</span><button class="seemore" id="hatsOpen" type="button">See more <span aria-hidden="true">+</span></button></div></section>
- <section id="contact" class="cta rv">
-  <h2>Got a hard problem?<br>Write me.</h2>
-  <p>In English or Spanish.</p>
-  <div class="acts"><a class="btnx" href="mailto:manuelagonzalezp@hotmail.com?subject=Hi%20Manu">Write me →</a><button class="btnx l" id="copy3">Copy email</button><a class="btnx l" href="https://www.linkedin.com/in/manuela-gonzalez-pieper" target="_blank" rel="noopener">LinkedIn</a></div>
+ <section id="contact" class="cta2 rv">
+  <div class="c2l">
+   <span class="c2eye"><i class="dot"></i> Open to new work · Remote or Dallas</span>
+   <h2>If it's hard and it matters, <span class="mz">bring me in.</span></h2>
+   <a class="c2mail" href="mailto:manuelagonzalezp@hotmail.com?subject=Hi%20Manu">manuelagonzalezp@hotmail.com <span>↗</span></a>
+   <div class="c2acts"><button class="c2b" id="copy3">Copy email</button><a class="c2b" href="https://www.linkedin.com/in/manuela-gonzalez-pieper" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  </div>
+  <div class="c2r">
+   <small>Bring me in for</small>
+   <div><b>AI that has to work on day one</b><span>Test it, make the call, ship what holds up.</span></div>
+   <div><b>Operations that run on spreadsheets and memory</b><span>Turn them into systems people actually use.</span></div>
+   <div><b>A brand nobody remembers yet</b><span>Give it a signal people spot and share.</span></div>
+   <p>English or Spanish.</p>
+  </div>
  </section>
  <footer><span>© 2026 Manuela Gonzalez Piper · Dallas, Texas</span><span>Different hats. Same <span class="mz">head.</span></span></footer>
 </main>
