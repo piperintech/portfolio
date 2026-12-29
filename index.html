@@ -258,6 +258,15 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
 .c2r div{padding:16px 0;border-top:1px solid #27272a}.c2r b{display:block;font-weight:500;font-size:16px;color:#fff}.c2r span{display:block;font-size:14px;color:#a1a1aa;margin-top:4px}
 .c2r p{border-top:1px solid #27272a;padding-top:14px;font-size:13px;color:#71717a}
 @media(max-width:860px){.cta2{grid-template-columns:1fr;gap:32px}}
+.scn{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.card:hover .scn{transform:scale(1.04)}.card:hover .scn img{transform:none}
+.scn .fx{position:absolute;height:auto;object-fit:contain;pointer-events:none}
+.scn .crest{left:41.583%;top:23.5%;width:8.417%;transform-origin:55% 100%}
+.scn .tail{left:30.917%;top:30%;width:8.083%;transform-origin:100% 85%}
+@keyframes ruffle{0%{transform:rotate(0) scaleY(1)}50%{transform:rotate(-5deg) scaleY(1.07)}100%{transform:rotate(3deg) scaleY(.97)}}
+@keyframes flick{0%{transform:rotate(0)}40%{transform:rotate(9deg)}70%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.card:hover .scn .crest{animation:ruffle .9s ease-in-out infinite}
+.card:hover .scn .tail{animation:flick 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.card:hover .scn .crest,.card:hover .scn .tail{animation:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="hw" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter></defs></svg><div class="layout">
@@ -337,7 +346,7 @@ const P=[
  {n:[['1,200+','travelers a season'],['12','groups a day'],['37','staff']],s:'cuarta/',c:'cuarta',t:'Twelve groups a day. One July. No room for error.',d:'Kept 1,200 travelers safe and happy, one July at a time.',y:'2020—24',f:'ops brand',k:'Event operations',x:1}
 ];
 const grid=document.getElementById('grid');
-grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}${p.x?' hide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im"><img loading="lazy" src="img/covers/${p.c}.jpg?v=19" alt="${p.t}"></div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p>${p.n?`<div class="nums">${p.n.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`:''}</div></a>`).join('');
+grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}${p.x?' hide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im">${p.c==='snap-rebrand'?`<div class="scn"><img loading="lazy" src="img/covers/${p.c}.jpg?v=20" alt="${p.t}"><img class="fx tail" src="img/covers/snap-tail.png" alt=""><img class="fx crest" src="img/covers/snap-crest.png" alt=""></div>`:`<img loading="lazy" src="img/covers/${p.c}.jpg?v=20" alt="${p.t}">`}</div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p>${p.n?`<div class="nums">${p.n.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`:''}</div></a>`).join('');
 document.getElementById('allBtn').onclick=e=>{e.preventDefault();grid.querySelectorAll('.card.hide').forEach(c=>c.classList.remove('hide'));e.target.closest('.more').remove()};
 function filt(f){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===f));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.f.split(' ').includes(f)))}
 
