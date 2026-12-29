@@ -259,14 +259,14 @@ dialog.pop .x{position:sticky;float:right;top:14px;margin:14px 14px 0 0;width:40
 .c2r p{border-top:1px solid #27272a;padding-top:14px;font-size:13px;color:#71717a}
 @media(max-width:860px){.cta2{grid-template-columns:1fr;gap:32px}}
 .scn{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}.card:hover .scn{transform:scale(1.04)}.card:hover .scn img{transform:none}
-.scn .fx{position:absolute;height:auto;object-fit:contain;pointer-events:none}
-.scn .crest{left:41.583%;top:23.5%;width:8.417%;transform-origin:55% 100%}
-.scn .tail{left:30.917%;top:30%;width:8.083%;transform-origin:100% 85%}
+.card .im .scn img.fx{position:absolute;height:auto;object-fit:contain;pointer-events:none}
+.card .im .scn img.crest{left:41.583%;top:23.5%;width:8.417%;transform-origin:55% 100%}
+.card .im .scn img.tail{left:30.917%;top:30%;width:8.083%;transform-origin:100% 85%}
 @keyframes ruffle{0%{transform:rotate(0) scaleY(1)}50%{transform:rotate(-5deg) scaleY(1.07)}100%{transform:rotate(3deg) scaleY(.97)}}
 @keyframes flick{0%{transform:rotate(0)}40%{transform:rotate(9deg)}70%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
-.card:hover .scn .crest{animation:ruffle .9s ease-in-out infinite}
-.card:hover .scn .tail{animation:flick 1.1s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.card:hover .scn .crest,.card:hover .scn .tail{animation:none}}
+.card:hover .im .scn img.crest{animation:ruffle .9s ease-in-out infinite}
+.card:hover .im .scn img.tail{animation:flick 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.card:hover .scn .crest,.card:hover .im .scn img.tail{animation:none}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="hr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="hw" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter></defs></svg><div class="layout">
