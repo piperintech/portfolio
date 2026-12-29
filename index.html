@@ -76,6 +76,8 @@ h2{font-weight:500;font-size:clamp(38px,5vw,60px);letter-spacing:-.05em;line-hei
 .card .im{aspect-ratio:3/2;overflow:hidden}
 .card .im{position:relative}.card .im img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .5s ease;filter:brightness(.94)}.card .im::after{content:none}.card:hover .im img,.card:focus-visible .im img{filter:brightness(1.08) saturate(1.05)}.card:hover .im::after,.card:focus-visible .im::after{opacity:0}
 .card:hover .im img{transform:scale(1.04)}
+.card-solaria .im img{object-position:center;transform-origin:51% 18%}.card-solaria .im::after{opacity:.35}
+.card-solaria:hover .im img,.card-solaria:focus-visible .im img{transform:scale(1.35);filter:saturate(1.1) contrast(1.05)}
 .card .meta{padding:16px 18px 18px}
 .card .row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mut);font-weight:500}
 .card h3{font-weight:600;font-size:16px;letter-spacing:-.01em;margin-top:6px;line-height:1.25;color:var(--ink)}
@@ -346,7 +348,7 @@ const P=[
  {n:[['1,200+','travelers a season'],['12','groups a day'],['37','staff']],s:'cuarta/',c:'cuarta',t:'Twelve groups a day. One July. No room for error.',d:'Kept 1,200 travelers safe and happy, one July at a time.',y:'2020—24',f:'ops brand',k:'Event operations',x:1}
 ];
 const grid=document.getElementById('grid');
-grid.innerHTML=P.map(p=>`<a class="card${p.w?' wide':''}${p.x?' hide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im">${p.c==='snap-rebrand'?`<div class="scn"><img loading="lazy" src="img/covers/${p.c}.jpg?v=23" alt="${p.t}"><img class="fx tail" src="img/covers/snap-tail.png" alt=""><img class="fx crest" src="img/covers/snap-crest.png" alt=""></div>`:`<img loading="lazy" src="img/covers/${p.c}.jpg?v=23" alt="${p.t}">`}</div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p>${p.n?`<div class="nums">${p.n.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`:''}</div></a>`).join('');
+grid.innerHTML=P.map(p=>`<a class="card card-${p.c}${p.w?' wide':''}${p.x?' hide':''}" data-f="${p.f}" href="${S+p.s}"><div class="im">${p.c==='snap-rebrand'?`<div class="scn"><img loading="lazy" src="img/covers/${p.c}.jpg?v=24" alt="${p.t}"><img class="fx tail" src="img/covers/snap-tail.png" alt=""><img class="fx crest" src="img/covers/snap-crest.png" alt=""></div>`:`<img loading="lazy" src="img/covers/${p.c}.jpg?v=24" alt="${p.t}">`}</div><div class="go">↗</div><div class="meta"><div class="row"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p>${p.n?`<div class="nums">${p.n.map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`:''}</div></a>`).join('');
 document.getElementById('allBtn').onclick=e=>{e.preventDefault();grid.querySelectorAll('.card.hide').forEach(c=>c.classList.remove('hide'));e.target.closest('.more').remove()};
 function filt(f){document.querySelectorAll('.f').forEach(b=>b.classList.toggle('on',b.dataset.f===f));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.f.split(' ').includes(f)))}
 
